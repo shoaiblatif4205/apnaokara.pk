@@ -86,6 +86,14 @@ function codeEmail(code: string, locale: 'en' | 'ur') {
 }
 
 /** Send a login code to the email. Phone number is required. Returns the code itself only in local development. */
+/** The fixed code for the store-review test email, or null. */
+function reviewLogin(email: string): string | null {
+  const reviewEmail = (process.env.RISHTA_REVIEW_EMAIL || '').trim().toLowerCase();
+  const reviewCode = (process.env.RISHTA_REVIEW_CODE || '').trim();
+  if (!reviewEmail || !/^\d{6}$/.test(reviewCode)) return null;
+  return email === reviewEmail ? reviewCode : null;
+}
+
 export async function requestOtp(emailInput: string, phoneInput: string, locale: 'en' | 'ur' = 'ur'): Promise<{ devCode?: string; sentTo: string }> {
   const email = cleanEmail(emailInput);
   if (!EMAIL_RE.test(email)) throw new UserError('email', 'Enter a valid email address');
@@ -99,10 +107,14 @@ export async function requestOtp(emailInput: string, phoneInput: string, locale:
   );
   if ((recent?.n ?? 0) >= 3) throw new UserError('rate', 'Too many codes. Wait 10 minutes and try again.');
 
-  const code = String(randomInt(100000, 1000000));
+  // Google Play / app store reviewers: one fixed test email with a fixed code (both set in Vercel env).
+  // No email is sent for it. Off unless both RISHTA_REVIEW_EMAIL and RISHTA_REVIEW_CODE are set.
+  const review = reviewLogin(email);
+  const code = review ?? String(randomInt(100000, 1000000));
   await q(`insert into rishta_otps (email, phone, code_hash, expires_at) values ($1, $2, $3, now() + make_interval(mins => $4))`, [
     email, phone, hashCode(email, code), OTP_MINUTES,
   ]);
+  if (review) return { sentTo: email };
 
   if (!emailConfigured()) {
     if (process.env.NODE_ENV !== 'production') {
