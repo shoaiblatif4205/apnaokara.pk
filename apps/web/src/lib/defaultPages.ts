@@ -6,7 +6,7 @@ type Page = { title: { en: string; ur: string }; body: { en: string; ur: string 
 
 export const PAGE_SLUGS = [
   'about', 'contact', 'how-it-works', 'faq', 'pricing', 'safety', 'community', 'download',
-  'terms', 'privacy', 'posting-rules', 'refund-policy', 'disclaimer',
+  'terms', 'privacy', 'posting-rules', 'refund-policy', 'disclaimer', 'delete-account',
 ] as const;
 export type PageSlug = (typeof PAGE_SLUGS)[number];
 
@@ -371,6 +371,45 @@ Refunds are sent to the same JazzCash / Easypaisa / bank account within 7 workin
 - **بینر:** جو بینر شروع نہیں ہوا اس کی رقم واپس ہو سکتی ہے؛ لائیو ہونے کے بعد نہیں۔
 
 منظوری کے بعد 7 کاروباری دنوں میں رقم اسی جاز کیش / ایزی پیسہ / بینک اکاؤنٹ میں بھیجی جاتی ہے۔`,
+    },
+  },
+  'delete-account': {
+    title: { en: 'Delete your Apna Okara account or data', ur: 'اپنا اوکاڑہ اکاؤنٹ یا ڈیٹا ڈیلیٹ کروائیں' },
+    body: {
+      en: `This page is for users of the **Apna Okara** website and the **Apna Okara: Buy, Sell & Rishta** app.
+
+## How to ask for deletion
+1. Send an email to **apnaokarapk@gmail.com** from the email you use for Rishta, or a WhatsApp message to **0307 2849373** from the phone number on your ads.
+2. Write: "Please delete my Apna Okara account" and your ad reference numbers (like AO-10001) or Rishta profile number, if you have them.
+3. We confirm it is your account and delete it within **30 days**. We will tell you when it is done.
+
+You can also remove a single ad yourself from **My Ads**, without deleting your account.
+
+## What is deleted
+- Your Rishta account, profiles, photos and interests
+- Your ads, ad photos and phone number on those ads
+- Saved ads and notification settings linked to you
+
+## What we keep, and for how long
+- Payment records (amount, date, payment screenshot) for **up to 1 year**, for accounting and fraud checks
+- Blocked phone numbers, if a number was blocked for breaking the rules`,
+      ur: `یہ صفحہ **اپنا اوکاڑہ** ویب سائٹ اور **Apna Okara: Buy, Sell & Rishta** ایپ کے صارفین کے لیے ہے۔
+
+## ڈیلیٹ کروانے کا طریقہ
+1. رشتہ والی ای میل سے **apnaokarapk@gmail.com** پر ای میل کریں، یا اپنے اشتہار والے نمبر سے **0307 2849373** پر واٹس ایپ کریں۔
+2. لکھیں: "میرا اپنا اوکاڑہ اکاؤنٹ ڈیلیٹ کر دیں" اور اگر ہوں تو اپنے اشتہار نمبر (جیسے AO-10001) یا رشتہ پروفائل نمبر۔
+3. ہم تصدیق کر کے **30 دن** کے اندر اکاؤنٹ ڈیلیٹ کر دیں گے اور آپ کو بتا دیں گے۔
+
+صرف ایک اشتہار ہٹانا ہو تو **میرے اشتہار** سے خود ہٹا سکتے ہیں، اکاؤنٹ ڈیلیٹ کیے بغیر۔
+
+## کیا ڈیلیٹ ہوگا
+- رشتہ اکاؤنٹ، پروفائلز، تصاویر اور دلچسپیاں
+- آپ کے اشتہار، ان کی تصاویر اور ان پر لگا فون نمبر
+- محفوظ اشتہار اور نوٹیفکیشن کی سیٹنگ
+
+## کیا رکھا جائے گا اور کب تک
+- ادائیگی کا ریکارڈ (رقم، تاریخ، اسکرین شاٹ) **زیادہ سے زیادہ 1 سال** تک، حساب اور دھوکہ دہی کی جانچ کے لیے
+- بلاک کیے گئے نمبر، اگر کوئی نمبر قواعد توڑنے پر بلاک ہوا ہو`,
     },
   },
   disclaimer: {
