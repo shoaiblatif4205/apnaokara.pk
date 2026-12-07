@@ -10,7 +10,7 @@ import { CategoryIcon } from '../../src/components/CategoryIcon';
 import { ScreenHeader } from '../../src/components/ScreenHeader';
 import { AdGridView } from '../../src/components/AdCardView';
 import { Button } from '../../src/components/Form';
-import { getHome, type HomeData } from '../../src/api';
+import { getHome, searchAds, type AdCard, type HomeData } from '../../src/api';
 
 // App home: same order as the website. Data comes from /api/v1/home.
 export default function HomeScreen() {
@@ -20,14 +20,42 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const name = (o: { name_en: string; name_ur: string }) => (isUrdu ? o.name_ur : o.name_en);
 
+  // "All ads" at the bottom: every live ad, newest first, 20 at a time, loading more while scrolling
+  const [all, setAll] = useState<AdCard[]>([]);
+  const [allPage, setAllPage] = useState(0);
+  const [allPages, setAllPages] = useState(1);
+  const [allBusy, setAllBusy] = useState(false);
+
+  const loadAll = useCallback(async (p: number) => {
+    setAllBusy(true);
+    try {
+      const r = await searchAds({ page: String(p) });
+      setAll((prev) => {
+        const list = p === 1 ? r.ads : [...prev, ...r.ads];
+        return list.filter((a, i) => list.findIndex((b) => b.reference === a.reference) === i);
+      });
+      setAllPage(r.page);
+      setAllPages(r.pages);
+    } catch {
+      // keep what is already shown
+    } finally {
+      setAllBusy(false);
+    }
+  }, []);
+
   const load = useCallback(async () => {
     setError(false);
     try {
       setData(await getHome());
+      void loadAll(1);
     } catch {
       setError(true);
     }
-  }, []);
+  }, [loadAll]);
+
+  const moreAll = () => {
+    if (!allBusy && allPage < allPages) void loadAll(allPage + 1);
+  };
   useEffect(() => {
     void load();
   }, [load]);
@@ -53,6 +81,11 @@ export default function HomeScreen() {
       <ScreenHeader />
       <ScrollView
         contentContainerStyle={{ paddingBottom: spacing.xl }}
+        scrollEventThrottle={250}
+        onScroll={({ nativeEvent: e }) => {
+          // near the bottom: load the next 20 ads
+          if (e.layoutMeasurement.height + e.contentOffset.y >= e.contentSize.height - 600) moreAll();
+        }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}
       >
         <Pressable
@@ -127,17 +160,6 @@ export default function HomeScreen() {
               </>
             )}
 
-            <Title text={t('home.freshTitle')} onMore={() => router.push('/search')} />
-            <View style={{ paddingHorizontal: spacing.lg, marginTop: spacing.sm }}>
-              {data.fresh.length ? (
-                <AdGridView ads={data.fresh} />
-              ) : (
-                <AppText align="center" color={colors.textMuted}>
-                  {t('home.emptyAds')}
-                </AppText>
-              )}
-            </View>
-
             {data.services.length > 0 && (
               <>
                 <Title text={t('home.servicesTitle')} onMore={() => router.push({ pathname: '/search', params: { category: 'services' } })} />
@@ -159,6 +181,24 @@ export default function HomeScreen() {
                   <AppText size={13}>{`${name(c)} (${c.live})`}</AppText>
                 </Pressable>
               ))}
+            </View>
+
+            {/* Every live ad, newest first; more load while scrolling */}
+            <Title text={t('home.freshTitle')} onMore={() => router.push('/search')} />
+            <View style={{ paddingHorizontal: spacing.lg, marginTop: spacing.sm }}>
+              {all.length ? (
+                <AdGridView ads={all} />
+              ) : !allBusy ? (
+                <AppText align="center" color={colors.textMuted}>
+                  {t('home.emptyAds')}
+                </AppText>
+              ) : null}
+              {allBusy && <ActivityIndicator color={colors.primary} style={{ marginTop: spacing.lg }} />}
+              {!allBusy && allPage < allPages && (
+                <View style={{ marginTop: spacing.lg }}>
+                  <Button label={t('browse.next')} kind="outline" onPress={moreAll} />
+                </View>
+              )}
             </View>
           </>
         )}
