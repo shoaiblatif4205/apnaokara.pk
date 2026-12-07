@@ -20,7 +20,7 @@ export function PushBridge() {
       const path = appPathFor(url);
       if (path) router.push(path as never);
       else if (url?.startsWith('/')) {
-        const site = process.env.EXPO_PUBLIC_SITE_URL || `https://${brand.domain}`;
+        const site = process.env.EXPO_PUBLIC_SITE_URL || `https://www.${brand.domain}`;
         Linking.openURL(`${site}/${locale}${url}`).catch(() => {});
       }
     };

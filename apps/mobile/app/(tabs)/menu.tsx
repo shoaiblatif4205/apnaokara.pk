@@ -25,7 +25,7 @@ const links: { key: string; path: string }[] = [
 
 export default function MenuScreen() {
   const { t, locale, setLocale, isUrdu } = useI18n();
-  const site = process.env.EXPO_PUBLIC_SITE_URL || `https://${brand.domain}`;
+  const site = process.env.EXPO_PUBLIC_SITE_URL || `https://www.${brand.domain}`;
 
   return (
     <View style={{ flex: 1 }}>

@@ -11,7 +11,7 @@ import { fileUrl, getBlog, type BlogList } from '../src/api';
 // Blog list in the app. A post opens on the website (full text, pictures, tables).
 export default function BlogScreen() {
   const { t, locale, isUrdu } = useI18n();
-  const site = process.env.EXPO_PUBLIC_SITE_URL || `https://${brand.domain}`;
+  const site = process.env.EXPO_PUBLIC_SITE_URL || `https://www.${brand.domain}`;
   const [category, setCategory] = useState<string | undefined>();
   const [data, setData] = useState<BlogList | null>(null);
   const [loading, setLoading] = useState(true);

@@ -4,7 +4,7 @@ import type { FreeModeSettings, PriceRow } from '@apna-okara/shared';
 // Local testing on a phone: set EXPO_PUBLIC_API_URL in apps/mobile/.env to
 // your computer's Wi-Fi address, e.g. http://192.168.1.10:3000
 
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL || process.env.EXPO_PUBLIC_SITE_URL || 'https://apnaokara.pk').replace(/\/$/, '');
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL || process.env.EXPO_PUBLIC_SITE_URL || 'https://www.apnaokara.pk').replace(/\/$/, '');
 
 type Named = { id: number; slug: string; name_en: string; name_ur: string };
 export type Field = {
