@@ -29,6 +29,27 @@ const CARD_SELECT = `select p.id, p.slug, p.locale, p.title, p.excerpt, p.cover_
   c.slug as cat_slug, c.name_en as cat_en, c.name_ur as cat_ur
   from blog_posts p left join blog_categories c on c.id = p.category_id`;
 
+// Built-in feature images for the starter posts (public/blog). A cover
+// uploaded in Admin -> Blog always wins over these.
+const DEFAULT_COVERS: Record<string, string> = {
+  'apna-hunar-aur-karobar-online-layen': 'skills-ur',
+  'bring-your-skills-and-business-online': 'skills-en',
+  'apna-okara-par-ishtehar-kaise-lagayen': 'post-ad-ur',
+  'how-to-post-an-ad-on-apna-okara': 'post-ad-en',
+  'online-khareed-o-farokht-mein-dhokay-se-bachen': 'scams-ur',
+  'how-to-avoid-online-buying-and-selling-scams': 'scams-en',
+  'purani-motorcycle-khareedne-se-pehle': 'bike-ur',
+  'checklist-before-buying-a-used-motorcycle': 'bike-en',
+  'qurbani-ka-janwar-khareedne-ki-rehnumai': 'qurbani-ur',
+  'guide-to-buying-a-qurbani-animal': 'qurbani-en',
+};
+
+export function coverFor(slug: string, path: string | null): string | null {
+  if (path) return publicUrl('blog', path);
+  const d = DEFAULT_COVERS[slug];
+  return d ? `/blog/${d}.jpg` : null;
+}
+
 function toCard(r: CardRow): PostCard {
   return {
     id: r.id,
@@ -36,7 +57,7 @@ function toCard(r: CardRow): PostCard {
     locale: r.locale,
     title: r.title,
     excerpt: r.excerpt,
-    cover: r.cover_path ? publicUrl('blog', r.cover_path) : null,
+    cover: coverFor(r.slug, r.cover_path),
     publishedAt: r.published_at.toISOString(),
     readingMinutes: r.reading_minutes ?? 1,
     category: r.cat_slug ? { slug: r.cat_slug, name_en: r.cat_en!, name_ur: r.cat_ur! } : null,

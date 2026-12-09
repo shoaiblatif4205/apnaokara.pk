@@ -1,6 +1,6 @@
 import { q } from '@/lib/db';
 import { LIVE } from '@/lib/public';
-import { LIVE_POST } from '@/lib/blog';
+import { LIVE_POST, coverFor } from '@/lib/blog';
 import { PAGE_SLUGS } from '@/lib/defaultPages';
 import { getSeo, SITE_URL } from '@/lib/seo';
 
@@ -128,7 +128,7 @@ export async function blogSitemap(): Promise<string> {
     path: `/blog/${p.slug}`,
     locales: [p.locale],
     lastmod: p.updated_at,
-    image: p.cover_path ? `/api/files/blog/${p.cover_path}` : null,
+    image: coverFor(p.slug, p.cover_path),
     alt: p.t_slug && p.t_locale ? { locale: p.t_locale, path: `/blog/${p.t_slug}` } : undefined,
   }));
   for (const c of cats) entries.push({ path: `/blog/category/${c.slug}`, locales: [c.locale], lastmod: c.last });

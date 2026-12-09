@@ -50,3 +50,9 @@ msedge --headless=new --hide-scrollbars --window-size=1080,1080 --virtual-time-b
 ```
 
 `n` = post number (1-6), `lang` = `ur` or `en`.
+
+## Blog feature images
+
+`blog/source/covers.html` makes the 1600x900 feature images for the starter blog posts
+(`?n=skills|post-ad|scams|bike|qurbani&lang=ur|en`). Render with Edge at `--window-size=1600,900`,
+save as JPG in `apps/web/public/blog/`. A picture uploaded in Admin → Blog replaces the built-in one.

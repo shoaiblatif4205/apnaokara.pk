@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Apna Okara blog covers</title>
+<style>
+@font-face { font-family: 'Nastaliq'; src: url('../../../node_modules/@expo-google-fonts/noto-nastaliq-urdu/NotoNastaliqUrdu_700Bold.ttf'); font-weight: 700; }
+:root { --g: #15803D; --gd: #0F5C2C; --o: #F97316; --r: #B91C1C; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; background: #fff; }
+body.ur { font-family: 'Nastaliq', serif; direction: rtl; }
+body.en { font-family: 'Segoe UI', Arial, sans-serif; direction: ltr; }
+.cover { position: absolute; inset: 0; color: #fff; }
+.photos { position: absolute; inset: 0 0 110px 0; display: grid; gap: 8px; }
+.photos div { background-size: cover; background-position: center; }
+.shade { position: absolute; inset: 0; }
+body.ur .shade { background: linear-gradient(270deg, var(--c) 0%, var(--c) 34%, rgba(0,0,0,.05) 72%); }
+body.en .shade { background: linear-gradient(90deg, var(--c) 0%, var(--c) 34%, rgba(0,0,0,.05) 72%); }
+.copy { position: absolute; top: 90px; bottom: 150px; inset-inline-start: 80px; width: 760px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+.tag { align-self: flex-start; background: var(--o); color: #fff; border-radius: 999px; font-size: 34px; font-weight: 700; padding: 0 30px 14px; }
+body.en .tag { font-size: 28px; padding: 10px 28px; text-transform: uppercase; letter-spacing: 1px; }
+h1 { font-size: 92px; line-height: 1.75; font-weight: 700; text-shadow: 0 4px 24px rgba(0,0,0,.3); }
+body.en h1 { font-size: 96px; line-height: 1.08; font-weight: 800; letter-spacing: -2px; }
+h1 span { color: #FFD08A; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; direction: ltr; color: var(--gd); }
+.logo { display: flex; align-items: center; gap: 14px; font-family: 'Segoe UI', Arial, sans-serif; font-weight: 800; font-size: 40px; }
+.url { font-family: 'Segoe UI', Arial, sans-serif; font-weight: 700; font-size: 30px; background: var(--g); color: #fff; padding: 12px 28px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="cover" id="cover">
+  <div class="photos" id="photos"></div>
+  <div class="shade"></div>
+  <div class="copy"><span class="tag" id="tag"></span><h1 id="title"></h1></div>
+  <div class="bar">
+    <div class="logo">
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="#15803D"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Apna Okara
+    </div>
+    <div class="url">www.apnaokara.pk</div>
+  </div>
+</div>
+<script>
+const covers = {
+  skills: { c: '#0F5C2C', img: ['electrician', 'mechanic', 'plumber'], cols: '1fr 1fr', rows: '1fr 1fr', span: true,
+    ur: ['کاریگر اور دکاندار', 'اپنا کام <span>آن لائن</span> لائیں'], en: ['Workers & shops', 'Bring your work <span>online</span>'] },
+  'post-ad': { c: '#C2410C', img: ['phone', 'bike', 'cow'], cols: '1fr 1fr', rows: '1fr 1fr', span: true,
+    ur: ['مکمل طریقہ', 'اشتہار لگائیں<br><span>صرف 2 منٹ میں</span>'], en: ['Step by step', 'Post an ad in <span>2 minutes</span>'] },
+  scams: { c: '#991B1B', img: ['phone'],
+    ur: ['8 ضروری باتیں', 'آن لائن <span>دھوکے</span> سے بچیں'], en: ['8 safety tips', 'Stay safe from <span>online scams</span>'] },
+  bike: { c: '#0F5C2C', img: ['bike'],
+    ur: ['10 ضروری چیزیں', 'پرانی بائیک؟<br><span>پہلے یہ چیک کریں</span>'], en: ['10-point checklist', 'Used motorcycle? <span>Check these first</span>'] },
+  qurbani: { c: '#7C2D12', img: ['cow'],
+    ur: ['آسان رہنمائی', 'قربانی کا <span>جانور</span> کیسے خریدیں'], en: ['Simple guide', 'Buying a <span>Qurbani animal</span>'] },
+};
+const q = new URLSearchParams(location.search);
+const k = covers[q.get('n')], lang = q.get('lang') || 'ur';
+document.body.className = lang;
+document.getElementById('cover').style.setProperty('--c', k.c);
+const ph = document.getElementById('photos');
+// photos sit on the side away from the text
+ph.style.insetInlineStart = '640px';
+ph.style.gridTemplateColumns = k.cols || '1fr';
+ph.style.gridTemplateRows = k.rows || '1fr';
+k.img.forEach((n, i) => { const d = document.createElement('div'); d.style.backgroundImage = `url('../../social/posts/source/img/${n}.jpg')`; if (k.span && i === 0) d.style.gridRow = 'span 2'; ph.appendChild(d); });
+document.getElementById('tag').textContent = k[lang][0];
+document.getElementById('title').innerHTML = k[lang][1];
+</script>
+</body>
+</html>
