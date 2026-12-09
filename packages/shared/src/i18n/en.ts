@@ -642,6 +642,8 @@ export const en = {
     followWhatsapp: 'Follow WhatsApp channel',
     followFacebook: 'Follow on Facebook',
     linksSoon: 'Our group and page links will be added here soon.',
+    joinOpening: 'Opening the Apna Okara WhatsApp group…',
+    joinTap: 'If WhatsApp did not open, tap the button below.',
     getPlay: 'Get it on Google Play',
     getAppStore: 'Download on the App Store',
   },
